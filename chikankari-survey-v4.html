@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lucknowi Chikankari — Style & Feasibility Survey</title>
+<style>
+  :root {
+    --bg: #faf7f2;
+    --surface: #ffffff;
+    --ink: #1f1b18;
+    --muted: #665e57;
+    --accent: #7c3f2c;
+    --accent-soft: #f3e8e2;
+    --border: #e5ddd3;
+    --love: #1b6b48;
+    --maybe: #9a6700;
+    --skip: #7a6f68;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(250, 247, 242, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 18px;
+  }
+  .header-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  h1 { margin: 0; font-size: 1.15rem; color: var(--accent); letter-spacing: 0.03em; }
+  .sub { font-size: 0.85rem; color: var(--muted); }
+  .controls {
+    max-width: 1160px;
+    margin: 12px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  button, input {
+    font: inherit;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 7px 12px;
+  }
+  button { cursor: pointer; font-weight: 500; }
+  button.active, button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  main {
+    max-width: 1160px;
+    margin: 20px auto 76px;
+    padding: 0 18px;
+  }
+  .banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.9rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 8px rgba(31, 27, 24, 0.04);
+  }
+  .media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background: var(--accent-soft);
+    overflow: hidden;
+  }
+  .media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(31, 27, 24, 0.84);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .title { font-weight: 600; font-size: 0.95rem; }
+  .meta { font-size: 0.78rem; color: var(--muted); }
+  .ratings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .ratings button { padding: 6px 4px; font-size: 0.8rem; }
+  .ratings button.love.active { background: var(--love); color: #fff; border-color: var(--love); }
+  .ratings button.maybe.active { background: var(--maybe); color: #fff; border-color: var(--maybe); }
+  .ratings button.skip.active { background: var(--skip); color: #fff; border-color: var(--skip); }
+  .price-row input { width: 100%; font-size: 0.85rem; padding: 6px 8px; }
+  .links { display: flex; justify-content: space-between; font-size: 0.78rem; margin-top: auto; }
+  .links a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  .footer-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 10px 18px;
+    z-index: 30;
+  }
+  .footer-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.88rem;
+  }
+  dialog {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    max-width: 660px;
+    width: calc(100% - 32px);
+    background: var(--surface);
+  }
+  textarea {
+    width: 100%;
+    min-height: 230px;
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>Lucknowi Chikankari — Style &amp; Feasibility Survey</h1>
+      <div class="sub">Cleaned lookbook (price/shop/contact flyers removed) • Quick taste check across 3 rounds</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button id="shareBtn" class="primary">Share Summary</button>
+      <button id="csvBtn">Download CSV</button>
+      <button id="resetBtn">Reset</button>
+    </div>
+  </div>
+  <div class="controls">
+    <button data-round="ALL" class="active">All Rounds</button>
+    <button data-round="BW">Round 1: Bottomwear</button>
+    <button data-round="CS">Round 2: Sets</button>
+    <button data-round="KS">Round 3: Kurtas &amp; Kaftans</button>
+    <button id="lovedBtn">Loved Only</button>
+    <input id="searchInput" type="search" placeholder="Search code or fabric..." />
+    <input id="nameInput" type="text" placeholder="Nickname (optional)" />
+  </div>
+</header>
+
+<main>
+  <div class="banner">
+    <div>
+      <strong>How to take this survey:</strong> Tap <em>Love</em>, <em>Maybe</em>, or <em>Skip</em> on any piece, add an optional fair-price guess in ₹, then click <strong>Share Summary</strong>. If a thumbnail is blocked in Chrome, click <em>View Photo</em> to open it directly in Drive.
+    </div>
+    <div id="progressText" class="sub">0 rated</div>
+  </div>
+  <div id="grid" class="grid"></div>
+</main>
+
+<div class="footer-bar">
+  <div class="footer-inner">
+    <div id="stats">Loved: 0 • Maybe: 0 • Skip: 0</div>
+    <div class="sub">Saved automatically in this browser.</div>
+  </div>
+</div>
+
+<dialog id="summaryDialog">
+  <h3 style="margin-top:0;">Your Feedback Summary</h3>
+  <textarea id="summaryBox" readonly></textarea>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;">
+    <button id="copyBtn" class="primary">Copy Summary</button>
+    <button id="closeBtn">Close</button>
+  </div>
+</dialog>
+
+<script>
+const ITEMS = [
+  // Round 1: Bottomwear Designs (1.jpg - 8.jpg)
+  { code: "BW-01", round: "BW", title: "Bottomwear — 1.jpg", fabric: "Cotton / Chikankari", driveId: "15g0PnTfHab6s0grrx8Bb2C_RzlD-0zr-" },
+  { code: "BW-02", round: "BW", title: "Bottomwear — 2.jpg", fabric: "Cotton / Chikankari", driveId: "11MBfqyOXtGGN9FuVwqCGxE36fbDQy8w-" },
+  { code: "BW-03", round: "BW", title: "Bottomwear — 3.jpg", fabric: "Cotton / Chikankari", driveId: "1T3Jh7HDvcn0a-XFFCBk1D6AGNCKRvK7Q" },
+  { code: "BW-05", round: "BW", title: "Bottomwear — 5.jpg", fabric: "Cotton / Chikankari", driveId: "1laWrqV40qxpCoU0BpwR1Ibj-4ONrBA1T" },
+  { code: "BW-06", round: "BW", title: "Bottomwear — 6.jpg", fabric: "Cotton / Chikankari", driveId: "1TCLpsej7vPKOoGADjxN0qBwvcMY6-0l0" },
+  { code: "BW-07", round: "BW", title: "Bottomwear — 7.jpg", fabric: "Cotton / Chikankari", driveId: "11PS1rBEt59ptvkoX_M9AkWPZQaXq8Zjs" },
+  { code: "BW-08", round: "BW", title: "Bottomwear — 8.jpg", fabric: "Cotton / Chikankari", driveId: "1w9YtArmO-yDA73Fxw92vtcOJQW4sX-DT" },
+
+  // Round 2: Chikankari Sets (remapped from Drive folder)
+  { code: "CS-01", round: "CS", title: "Chikankari Set — 01.jpg", fabric: "Mulmul / Georgette", driveId: "1bZmGazPkiz2duWydEyXpGqF59dJI83cW" },
+  { code: "CS-02", round: "CS", title: "Chikankari Set — 02.jpg", fabric: "Mulmul / Georgette", driveId: "1p8L_MXEFaZlSKt7b5SpM59rF1cr5FJ-L" },
+  { code: "CS-04", round: "CS", title: "Chikankari Set — 04.jpg", fabric: "Mulmul / Georgette", driveId: "1An6bqTzL1OAdJ6szdNQzYRpA0wkmaqIa" },
+  { code: "CS-05", round: "CS", title: "Chikankari Set — 05.jpg", fabric: "Mulmul / Georgette", driveId: "12BU6duzfP6yNuvFKhFrtyCp_L9Jsr5OU" },
+  { code: "CS-06", round: "CS", title: "Chikankari Set — 06.jpg", fabric: "Mulmul / Georgette", driveId: "1pChuGkP8cBQE_SDGV9dkj7_qD0sbJFHs" },
+  { code: "CS-08", round: "CS", title: "Chikankari Set — 08.jpg", fabric: "Mulmul / Georgette", driveId: "1v6eNFJrRKFgNgl5_oq-ooi3-yaqQZCoL" },
+  { code: "CS-10", round: "CS", title: "Chikankari Set — 10.jpg", fabric: "Mulmul / Georgette", driveId: "1q7ZODBvHZLJE2duYy91dSt95pjbdDvsd" },
+  { code: "CS-11", round: "CS", title: "Chikankari Set — 11.jpg", fabric: "Mulmul / Georgette", driveId: "133OGGUjQx6BFqz0sEhRw134Ii0XPcSz4" },
+  { code: "CS-12", round: "CS", title: "Chikankari Set — 12.jpg", fabric: "Mulmul / Georgette", driveId: "1FoP_8rBGyLpAYHKBig_eX_NwunPOH9Ze" },
+  { code: "CS-13", round: "CS", title: "Chikankari Set — 13.jpg", fabric: "Mulmul / Georgette", driveId: "13ujF1elXxGlw6FU1LKqalfP90vK2wsgb" },
+  { code: "CS-16", round: "CS", title: "Chikankari Set — 16.jpg", fabric: "Viscose Georgette", driveId: "12oQp3kgIVanKVI3DKlW1dd5NUthL9k0z" },
+  { code: "CS-18", round: "CS", title: "Chikankari Set — 18.jpg", fabric: "Viscose Georgette", driveId: "11dmd6XYIhg_X76uH4TeoWTOFbl0iZC-1" },
+  { code: "CS-19", round: "CS", title: "Chikankari Set — 19.jpg", fabric: "Viscose Georgette", driveId: "1C6U9ebVroSyxXixq7xXggP8PWYyAToyF" },
+  { code: "CS-22", round: "CS", title: "Chikankari Set — 22.jpg", fabric: "Viscose Georgette", driveId: "1mVrgIdifUJeJRiN4lGkmBfZKiDFkiDz1" },
+  { code: "CS-23", round: "CS", title: "Chikankari Set — 23.jpg", fabric: "Viscose Georgette", driveId: "1Ee5Szli0yrdUNFF4Fn0YTgM_W5Hx3OPz" },
+  { code: "CS-24", round: "CS", title: "Chikankari Set — 24.jpg", fabric: "Viscose Georgette", driveId: "1TWoDRCuWwH4zsmXWNSR4LBC-_1SaxrGd" },
+  { code: "CS-25", round: "CS", title: "Chikankari Set — 25.jpg", fabric: "Viscose Georgette", driveId: "16gckt4lTa4fjoVbY-muX1wDAZPH_Y_BE" },
+
+  // Round 3: Kurta Sets (remapped from Drive folder)
+  { code: "KS-01", round: "KS", title: "Kurta Set — 01.jpg", fabric: "Chikankari", driveId: "1ygEbpEOqlYT5ywlTtTcURf91G1bOSVgK" },
+  { code: "KS-02", round: "KS", title: "Kurta Set — 02.jpg", fabric: "Chikankari", driveId: "1ZgtdLh04NI6i0WaI7z_A6utPH1hUmFbX" },
+  { code: "KS-03", round: "KS", title: "Kurta Set — 03.jpg", fabric: "Chikankari", driveId: "1y10RcGTncFxtQe1KpBE2odE2YpihWDR4" },
+  { code: "KS-04", round: "KS", title: "Kurta Set — 04.jpg", fabric: "Chikankari", driveId: "1Y3nV6Rq6WegkbC9CU9Zc7ZqRbk_YOjt5" },
+  { code: "KS-05", round: "KS", title: "Kurta Set — 05.jpg", fabric: "Chikankari", driveId: "11OXt0CnId7gbyt08TDa5vtZ1GJ76gIsf" },
+  { code: "KS-06", round: "KS", title: "Kurta Set — 06.jpg", fabric: "Chikankari", driveId: "16zUi1NARvte6kc302a1xONyH1_aij7BM" },
+  { code: "KS-07", round: "KS", title: "Kurta Set — 07.jpg", fabric: "Chikankari", driveId: "1U5hkTBsaJeyASKdGAFz77gPk8oOYmKn0" },
+  { code: "KS-08", round: "KS", title: "Kurta Set — 08.jpg", fabric: "Chikankari", driveId: "1k6obeh1MQ5DajongDAfSHxhMSS0hslp4" },
+  { code: "KS-09", round: "KS", title: "Kurta Set — 09.jpg", fabric: "Chikankari", driveId: "19ZVF3HMot2nvrDi8TD08C7wJeyRPGzdw" },
+  { code: "KS-11", round: "KS", title: "Kurta Set — 11.jpg", fabric: "Chikankari", driveId: "1BeFisJIHqROkSqzHNfdvgBGXIv8gGwXD" },
+  { code: "KS-12", round: "KS", title: "Kurta Set — 12.jpg", fabric: "Chikankari", driveId: "1CT9Vm8L_A8QTgEah4l4dPhobwYtk5wbi" },
+  { code: "KS-13", round: "KS", title: "Kurta Set — 13.jpg", fabric: "Chikankari", driveId: "1VMS8Tj1PE6kIX-5bb6F8X_XRNepmRcfy" },
+  { code: "KS-14", round: "KS", title: "Kurta Set — 14.jpg", fabric: "Chikankari", driveId: "1LVPHJrIiWcVHU9s0Uc-ZPGJZK-dydoNL" },
+  { code: "KS-15", round: "KS", title: "Kurta Set — 15.jpg", fabric: "Chikankari", driveId: "1OAaPL9Jex1P57_xpxwtT9WlfHpTbccHb" },
+  { code: "KS-16", round: "KS", title: "Kurta Set — 16.jpg", fabric: "Chikankari", driveId: "1jOa3UW12yEowggCvPGEVv5lQow8eo4qO" },
+  { code: "KS-17", round: "KS", title: "Kurta Set — 17.jpg", fabric: "Chikankari", driveId: "1rSwDRa8AdiY7-RpBt-ZtWC56YNpEA_x2" },
+  { code: "KS-18", round: "KS", title: "Kurta Set — 18.jpg", fabric: "Chikankari", driveId: "1WjSQJAc6HPodLcImCbq04YeRsYRiy1Z3" },
+  { code: "KS-19", round: "KS", title: "Kurta Set — 19.jpg", fabric: "Chikankari", driveId: "1qKFM8jZwFqmmaeRAd0FBbl8IOXxZrAhR" },
+  { code: "KS-20", round: "KS", title: "Kurta Set — 20.jpg", fabric: "Chikankari", driveId: "1sErunFfb6yl8inKO1IhN5Pf1JXVfnB7t" },
+  { code: "KS-21", round: "KS", title: "Kurta Set — 21.jpg", fabric: "Chikankari", driveId: "18LDoBYIK-ciKsNPrlObPowHaZQdGti8I" },
+  { code: "KS-22", round: "KS", title: "Kurta Set — 22.jpg", fabric: "Chikankari", driveId: "1AN3Mtno_yrHlY9dnPoq-xR9WzURzHYCs" },
+  { code: "KS-23", round: "KS", title: "Kurta Set — 23.jpg", fabric: "Chikankari", driveId: "1k78oR1OGnHZIJdjlzSfhFMPxLQIxOb5e" },
+  { code: "KS-25", round: "KS", title: "Kurta Set — 25.jpg", fabric: "Chikankari", driveId: "1ag0mVwvN7mC0emNKJfY_c3oRCo_g1ud4" },
+  { code: "KS-26", round: "KS", title: "Kurta Set — 26.jpg", fabric: "Chikankari", driveId: "1Zu_XrLi9jqlTmRl4qHCka8Mi90_NSmET" },
+  { code: "KS-27", round: "KS", title: "Kurta Set — 27.jpg", fabric: "Chikankari", driveId: "10fFjCgoxUpYIcBAWjnHKml4m_-5SdXAg" },
+  { code: "KS-28", round: "KS", title: "Kurta Set — 28.jpg", fabric: "Chikankari", driveId: "1yXt8Je8jGxGkmvY9BGZUjePPTsZF1r4i" },
+  { code: "KS-29", round: "KS", title: "Kurta Set — 29.jpg", fabric: "Chikankari", driveId: "1dpM8ibesXyJqQKs3EEkEFrm0swjtD2VA" },
+  { code: "KS-31", round: "KS", title: "Kurta Set — 31.jpg", fabric: "Chikankari", driveId: "1ev9WFkHten0pPP_wXehKQrWysVYd7TsU" },
+  { code: "KS-32", round: "KS", title: "Kurta Set — 32.jpg", fabric: "Chikankari", driveId: "1kipi-M23UbvAxlXSPiUFDTXe_6G3oYGW" },
+  { code: "KS-33", round: "KS", title: "Kurta Set — 33.jpg", fabric: "Chikankari", driveId: "1nQBwHaArAWJceoShj5DxoRpKDNEo20Xz" },
+  { code: "KS-34", round: "KS", title: "Kurta Set — 34.jpg", fabric: "Chikankari", driveId: "1hF9WxgRCYRa3lqbKWuGejMNzE-4iS6jX" },
+  { code: "KS-35", round: "KS", title: "Kurta Set — 35.jpg", fabric: "Chikankari", driveId: "1fhPyCPiFt_W-26HYdByWY5xS-NhuxURh" },
+  { code: "KS-36", round: "KS", title: "Kurta Set — 36.jpg", fabric: "Chikankari", driveId: "1o8g1RZJJAyEJ2fFrnbL34pcbWWugz_z4" }];
+
+const KEY = "chikankari_survey_v4";
+let state = JSON.parse(localStorage.getItem(KEY) || '{"ratings":{},"prices":{},"name":""}');
+let roundFilter = "ALL";
+let lovedOnly = false;
+let query = "";
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
+}
+
+function fallbackSvg(item) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+    <rect width="400" height="500" fill="#f3e8e2"/>
+    <circle cx="200" cy="195" r="84" fill="#e5ddd3"/>
+    <text x="200" y="204" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="#7c3f2c">${item.code}</text>
+    <text x="200" y="315" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#4a423b">${item.fabric}</text>
+    <text x="200" y="344" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#665e57">Use View Photo link</text>
+  </svg>`;
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
+
+function handleImgError(img, id, code, fabric) {
+  const stage = Number(img.dataset.stage || "0");
+  if (stage === 0 && id) {
+    img.dataset.stage = "1";
+    img.src = `https://drive.google.com/uc?export=view&id=${id}`;
+    return;
+  }
+  img.onerror = null;
+  img.src = fallbackSvg({ code, fabric });
+}
+
+function render() {
+  const grid = document.getElementById("grid");
+  const q = query.trim().toLowerCase();
+  const rows = ITEMS.filter(it => {
+    if (roundFilter !== "ALL" && it.round !== roundFilter) return false;
+    if (lovedOnly && state.ratings[it.code] !== "love") return false;
+    if (q && !`${it.code} ${it.title} ${it.fabric}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  grid.innerHTML = rows.map(it => {
+    const r = state.ratings[it.code] || "";
+    const p = state.prices[it.code] || "";
+    const src = `https://drive.google.com/thumbnail?id=${it.driveId}&sz=w800`;
+    const link = `<a href="https://drive.google.com/file/d/${it.driveId}/view?usp=drivesdk" target="_blank" rel="noopener">View Photo</a>`;
+    return `
+      <article class="card">
+        <div class="media">
+          <img src="${src}" data-stage="0" alt="${it.code}" loading="lazy" onerror="handleImgError(this,'${it.driveId}','${it.code}','${it.fabric}')" />
+          <span class="badge">${it.code}</span>
+        </div>
+        <div class="body">
+          <div class="title">${it.title}</div>
+          <div class="meta">${it.fabric}</div>
+          <div class="ratings">
+            <button class="love ${r === "love" ? "active" : ""}" onclick="rate('${it.code}','love')">Love</button>
+            <button class="maybe ${r === "maybe" ? "active" : ""}" onclick="rate('${it.code}','maybe')">Maybe</button>
+            <button class="skip ${r === "skip" ? "active" : ""}" onclick="rate('${it.code}','skip')">Skip</button>
+          </div>
+          <div class="price-row">
+            <input type="text" placeholder="Optional fair price (₹)" value="${p.replace(/"/g, "&quot;")}" onchange="price('${it.code}',this.value)" />
+          </div>
+          <div class="links">
+            <span>Round ${it.round}</span>
+            ${link}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  const vals = Object.values(state.ratings);
+  const love = vals.filter(v => v === "love").length;
+  const maybe = vals.filter(v => v === "maybe").length;
+  const skip = vals.filter(v => v === "skip").length;
+  document.getElementById("stats").textContent = `Loved: ${love} • Maybe: ${maybe} • Skip: ${skip}`;
+  document.getElementById("progressText").textContent = `${vals.length}/${ITEMS.length} rated`;
+}
+
+window.handleImgError = handleImgError;
+window.rate = (code, v) => {
+  state.ratings[code] = state.ratings[code] === v ? "" : v;
+  save();
+  render();
+};
+window.price = (code, v) => {
+  state.prices[code] = v.trim();
+  save();
+};
+
+document.querySelectorAll("button[data-round]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    roundFilter = btn.dataset.round;
+    document.querySelectorAll("button[data-round]").forEach(b => b.classList.toggle("active", b === btn));
+    render();
+  });
+});
+
+document.getElementById("lovedBtn").addEventListener("click", e => {
+  lovedOnly = !lovedOnly;
+  e.target.classList.toggle("active", lovedOnly);
+  render();
+});
+
+document.getElementById("searchInput").addEventListener("input", e => { query = e.target.value; render(); });
+const nameInput = document.getElementById("nameInput");
+nameInput.value = state.name || "";
+nameInput.addEventListener("input", e => { state.name = e.target.value; save(); });
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (!confirm("Reset all selections?")) return;
+  state.ratings = {}; state.prices = {}; save(); render();
+});
+
+document.getElementById("shareBtn").addEventListener("click", () => {
+  const who = state.name ? ` (${state.name})` : "";
+  const loved = ITEMS.filter(it => state.ratings[it.code] === "love");
+  const maybe = ITEMS.filter(it => state.ratings[it.code] === "maybe");
+  const out = [
+    `Chikankari Style Feedback${who}`,
+    "",
+    "Loved:",
+    ...(loved.length ? loved.map(it => `- ${it.code} (${it.title})${state.prices[it.code] ? ` — ₹${state.prices[it.code]}` : ""}`) : ["- None"]),
+    "",
+    "Maybe:",
+    ...(maybe.length ? maybe.map(it => `- ${it.code} (${it.title})${state.prices[it.code] ? ` — ₹${state.prices[it.code]}` : ""}`) : ["- None"])
+  ].join("\n");
+  document.getElementById("summaryBox").value = out;
+  document.getElementById("summaryDialog").showModal();
+});
+
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(document.getElementById("summaryBox").value); } catch (_) {}
+});
+document.getElementById("closeBtn").addEventListener("click", () => document.getElementById("summaryDialog").close());
+
+document.getElementById("csvBtn").addEventListener("click", () => {
+  const rows = [["Code", "Round", "Title", "Fabric", "Rating", "Fair_Price_INR", "Reviewer"]];
+  for (const it of ITEMS) {
+    rows.push([it.code, it.round, it.title, it.fabric, state.ratings[it.code] || "", state.prices[it.code] || "", state.name || ""]);
+  }
+  const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "chikankari-survey-responses.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+render();
+</script>
+</body>
+</html>
