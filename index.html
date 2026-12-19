@@ -168,6 +168,35 @@
     border-radius: 8px;
     border: 1px solid var(--border);
   }
+
+  .footer-inner .submit-btn { padding: 8px 16px; }
+  @media (max-width: 640px) {
+    header { padding: 10px 12px; }
+    .header-inner { gap: 8px; }
+    h1 { font-size: 1rem; }
+    .sub { font-size: 0.78rem; }
+    .controls { gap: 6px; margin-top: 8px; }
+    .controls button { padding: 6px 10px; font-size: 0.8rem; flex: 1 1 auto; }
+    .controls input { width: 100%; font-size: 0.85rem; }
+    main { margin: 14px auto 112px; padding: 0 12px; }
+    .banner { padding: 10px 12px; font-size: 0.82rem; margin-bottom: 12px; }
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .card { border-radius: 10px; }
+    .badge { top: 6px; left: 6px; font-size: 0.68rem; padding: 2px 7px; }
+    .body { padding: 8px; gap: 6px; }
+    .title { font-size: 0.82rem; }
+    .meta { font-size: 0.72rem; }
+    .ratings { gap: 4px; }
+    .ratings button { padding: 6px 2px; font-size: 0.72rem; }
+    .price-row input { font-size: 0.78rem; padding: 6px; }
+    .links { font-size: 0.72rem; }
+    .footer-bar { padding: 8px 12px; }
+    .footer-inner { font-size: 0.8rem; gap: 8px; flex-direction: column; align-items: stretch; text-align: center; }
+    .footer-inner .submit-btn { width: 100%; padding: 10px 12px; font-size: 0.92rem; }
+  }
+  @media (max-width: 360px) {
+    .grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -178,9 +207,9 @@
       <div class="sub">Cleaned lookbook (price/shop/contact flyers removed) • Quick taste check across 3 rounds</div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button id="submitBtn" class="submit-btn">Submit to Sheet</button>
-      <button id="shareBtn" class="primary">Share Summary</button>
-      <button id="csvBtn">Download CSV</button>
+      <button id="submitBtn" class="submit-btn">Submit</button>
+      <button id="shareBtn" class="primary" style="display:none;">Share Summary</button>
+      <button id="csvBtn" style="display:none;">Download CSV</button>
       <button id="resetBtn">Reset</button>
     </div>
   </div>
@@ -198,7 +227,7 @@
 <main>
   <div class="banner">
     <div>
-      <strong>How to take this survey:</strong> Tap <em>Love</em>, <em>Maybe</em>, or <em>Skip</em> on any piece, add an optional fair-price guess in ₹, then click <strong>Submit to Sheet</strong>. If a thumbnail is blocked, click <em>View Photo</em> to open it directly in Drive.
+      <strong>How to take this survey:</strong> Tap <em>Love</em>, <em>Maybe</em>, or <em>Skip</em> on any piece, add an optional fair-price guess in ₹, then click <strong>Submit</strong>. If a thumbnail is blocked, click <em>View Photo</em> to open it directly in Drive.
     </div>
     <div id="progressText" class="sub">0 rated</div>
   </div>
@@ -207,8 +236,11 @@
 
 <div class="footer-bar">
   <div class="footer-inner">
-    <div id="stats">Loved: 0 • Maybe: 0 • Skip: 0</div>
-    <div id="statusMsg" class="sub">Saved automatically in this browser.</div>
+    <div style="display:flex;flex-direction:column;gap:2px;">
+      <div id="stats">Loved: 0 • Maybe: 0 • Skip: 0</div>
+      <div id="statusMsg" class="sub">Saved automatically in this browser.</div>
+    </div>
+    <button id="submitBtnBottom" class="submit-btn">Submit</button>
   </div>
 </div>
 
@@ -404,9 +436,9 @@ document.getElementById("resetBtn").addEventListener("click", () => {
   state.ratings = {}; state.prices = {}; save(); render();
 });
 
-document.getElementById("submitBtn").addEventListener("click", async () => {
+async function handleSubmit() {
   const statusMsg = document.getElementById("statusMsg");
-  const submitBtn = document.getElementById("submitBtn");
+  const submitBtns = [document.getElementById("submitBtn"), document.getElementById("submitBtnBottom")];
 
   const responses = ITEMS
     .filter(it => state.ratings[it.code])
@@ -424,8 +456,7 @@ document.getElementById("submitBtn").addEventListener("click", async () => {
     return;
   }
 
-  submitBtn.disabled = true;
-  submitBtn.textContent = "Submitting...";
+  submitBtns.forEach(b => { b.disabled = true; b.textContent = "Submitting..."; });
   statusMsg.textContent = "Sending responses to sheet...";
 
   try {
@@ -438,14 +469,16 @@ document.getElementById("submitBtn").addEventListener("click", async () => {
         responses
       })
     });
-    submitBtn.textContent = "Submitted ✓";
+    submitBtns.forEach(b => { b.textContent = "Submitted ✓"; });
     statusMsg.textContent = `Sent ${responses.length} ratings! Thank you.`;
   } catch (err) {
-    submitBtn.disabled = false;
-    submitBtn.textContent = "Submit to Sheet";
-    statusMsg.textContent = "Could not submit — try Share Summary instead.";
+    submitBtns.forEach(b => { b.disabled = false; b.textContent = "Submit"; });
+    statusMsg.textContent = "Could not submit — please try again.";
   }
-});
+}
+
+document.getElementById("submitBtn").addEventListener("click", handleSubmit);
+document.getElementById("submitBtnBottom").addEventListener("click", handleSubmit);
 
 document.getElementById("shareBtn").addEventListener("click", () => {
   const who = state.name ? ` (${state.name})` : "";
