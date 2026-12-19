@@ -62,7 +62,9 @@
     padding: 7px 12px;
   }
   button { cursor: pointer; font-weight: 500; }
+  button:disabled { opacity: 0.6; cursor: not-allowed; }
   button.active, button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button.submit-btn { background: var(--love); color: #fff; border-color: var(--love); }
   main {
     max-width: 1160px;
     margin: 20px auto 76px;
@@ -176,6 +178,7 @@
       <div class="sub">Cleaned lookbook (price/shop/contact flyers removed) • Quick taste check across 3 rounds</div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button id="submitBtn" class="submit-btn">Submit to Sheet</button>
       <button id="shareBtn" class="primary">Share Summary</button>
       <button id="csvBtn">Download CSV</button>
       <button id="resetBtn">Reset</button>
@@ -195,7 +198,7 @@
 <main>
   <div class="banner">
     <div>
-      <strong>How to take this survey:</strong> Tap <em>Love</em>, <em>Maybe</em>, or <em>Skip</em> on any piece, add an optional fair-price guess in ₹, then click <strong>Share Summary</strong>. If a thumbnail is blocked in Chrome, click <em>View Photo</em> to open it directly in Drive.
+      <strong>How to take this survey:</strong> Tap <em>Love</em>, <em>Maybe</em>, or <em>Skip</em> on any piece, add an optional fair-price guess in ₹, then click <strong>Submit to Sheet</strong>. If a thumbnail is blocked, click <em>View Photo</em> to open it directly in Drive.
     </div>
     <div id="progressText" class="sub">0 rated</div>
   </div>
@@ -205,7 +208,7 @@
 <div class="footer-bar">
   <div class="footer-inner">
     <div id="stats">Loved: 0 • Maybe: 0 • Skip: 0</div>
-    <div class="sub">Saved automatically in this browser.</div>
+    <div id="statusMsg" class="sub">Saved automatically in this browser.</div>
   </div>
 </div>
 
@@ -219,6 +222,8 @@
 </dialog>
 
 <script>
+const SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzeyekrq6RnpmEeD3UrflER4kjj_Vq7Y9d5A7dmNDgUrZkXvZ2_lAkaEuqBO3iU8L7s/exec";
+
 const ITEMS = [
   // Round 1: Bottomwear Designs (1.jpg - 8.jpg)
   { code: "BW-01", round: "BW", title: "Bottomwear — 1.jpg", fabric: "Cotton / Chikankari", driveId: "15g0PnTfHab6s0grrx8Bb2C_RzlD-0zr-" },
@@ -397,6 +402,49 @@ nameInput.addEventListener("input", e => { state.name = e.target.value; save(); 
 document.getElementById("resetBtn").addEventListener("click", () => {
   if (!confirm("Reset all selections?")) return;
   state.ratings = {}; state.prices = {}; save(); render();
+});
+
+document.getElementById("submitBtn").addEventListener("click", async () => {
+  const statusMsg = document.getElementById("statusMsg");
+  const submitBtn = document.getElementById("submitBtn");
+
+  const responses = ITEMS
+    .filter(it => state.ratings[it.code])
+    .map(it => ({
+      code: it.code,
+      round: it.round,
+      title: it.title,
+      fabric: it.fabric,
+      rating: state.ratings[it.code],
+      price: state.prices[it.code] || ""
+    }));
+
+  if (responses.length === 0) {
+    alert("Please rate at least one item before submitting.");
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Submitting...";
+  statusMsg.textContent = "Sending responses to sheet...";
+
+  try {
+    await fetch(SHEET_WEB_APP_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        reviewer: state.name || "Anonymous",
+        responses
+      })
+    });
+    submitBtn.textContent = "Submitted ✓";
+    statusMsg.textContent = `Sent ${responses.length} ratings! Thank you.`;
+  } catch (err) {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit to Sheet";
+    statusMsg.textContent = "Could not submit — try Share Summary instead.";
+  }
 });
 
 document.getElementById("shareBtn").addEventListener("click", () => {
